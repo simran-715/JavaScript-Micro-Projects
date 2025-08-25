@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM PROJECTS</title>
+
+    <style>
+      body{
+        font-family:Arial, Helvetica, sans-serif;
+      }
+      div {
+        padding: 10px;
+      }
+
+      .js-subs{
+        border-radius: 50px;
+        background-color: black;
+        color: white;
+        border: none;
+        padding: 10px 15px 10px 15px;
+        font-weight: bold;
+        cursor:pointer;
+      }
+
+      .changed{
+        background-color: rgb(225, 216, 216);
+        color:black;
+      }
+
+      .style-input{
+        padding: 10px;
+        font-size: 15px;;
+      }
+
+      .calc{
+        border:none;
+        background-color: green;
+        color: white;
+        font-size: 15px;
+        padding:12px 15px;
+        cursor:pointer;
+      }
+
+      
+    </style>
+
+  </head>
+  <body>
+
+    <!-- youtube -->
+    <div>
+      <p>YouTube Subscribe Button</p>
+      <!-- button -->
+      <button class="js-subs" onclick="doSubscibe();">Subscribe</button>
+    </div>
+
+    
+
+    <!-- Amazon shipping -->
+    <div>
+      <p>Amazon Shipping Calculator</p>
+      <p>Orders under $40 = +$10 shipping.</p>
+      <p>Order over $40 = FREE shipping.</p>
+      <input
+        type="text"
+        class="js-input style-input"
+        placeholder="Cost of Order"
+        onkeydown="
+      if(event.key==='Enter')
+      {shippingCalc()};
+      "
+      />
+      <button class="calc" onclick="shippingCalc()">Calculator</button>
+      <p class="js-result"></p>
+    </div>
+
+    <!-- rock paper -->
+
+    <!--
+    <div>
+      <p>Rock Paper Scissors</p>
+      <a href="./10 rock-paper.html" target="_blank" color="purple"
+        >Click here</a
+      >
+    </div>
+    -->
+
+
+    <script>
+      // on clicking subscribe button
+      function doSubscibe() {
+        const subButton = document.querySelector(".js-subs");
+
+        if (subButton.innerHTML == "Subscribe") {
+          subButton.innerHTML = "Subscribed";
+          subButton.classList.add('changed');
+        } else {
+          subButton.innerHTML = "Subscribe";
+          subButton.classList.remove('changed');
+        }
+      }
+
+      // amazon shipping
+
+      // for input element we use .value  ( not .innerHTML)
+      function shippingCalc() {
+        const inputCost = document.querySelector(".js-input");
+
+        // input text is string, convert to Number
+        let cost = Number(inputCost.value);
+
+        const shippingCost = document.querySelector(".js-result");
+
+        if (cost < 40) {
+          // cost = cost + 10;
+          shippingCost.innerHTML = `$${cost + 10}`;
+        } else {
+          shippingCost.innerHTML = `$${cost}`;
+        }
+      }
+    </script>
+  </body>
+</html>

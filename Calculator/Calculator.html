@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    body{
+      background-color: black;
+      color: white;
+
+    }
+
+    button{
+      border-radius: 50px;
+      border:none;
+      width:50px;
+      height:50px;
+      font-size: large;
+      color: white;
+      background-color: rgb(100, 98, 98);
+    }
+    .operator{
+      background-color: orange;
+    }
+
+    input{
+      background-color: black;
+      color: aliceblue;
+      border: none;
+      font-size: large;
+    }
+
+
+
+  </style>
+
+</head>
+<body>
+  <h3>Calculator</h3>
+  <p>
+    <input type="text" class="js-result" readonly><br><br>
+    <!-- 1 -->
+  <button onclick="
+    Calculateexp('1');
+    ">1</button>
+  
+  <!-- 2 -->
+
+  <button onclick="
+    Calculateexp('2');
+  
+  ">2</button>
+
+  <!-- 3 -->
+  <button onclick="
+    Calculateexp('3');
+  
+  ">3</button>
+
+   <!-- + -->
+   <button class="operator" onclick="
+   Calculateexp('+');
+ 
+ ">+</button>
+
+
+  </p>
+
+  <p>
+    <!-- 4 -->
+  <button onclick="
+    Calculateexp('4');
+  
+  ">4</button>
+
+  <!-- 5 -->
+  <button onclick="
+    Calculateexp('5');
+  
+  ">5</button>
+  
+  <!-- 6 -->
+  <button onclick="
+    Calculateexp('6');
+ 
+  ">6</button>
+
+  <!-- - -->
+  <button class="operator" onclick="
+    Calculateexp('-');
+  
+  ">-</button>
+  </p>
+
+  <p>
+    <!-- 7 -->
+  <button onclick="
+    Calculateexp('7');
+  
+  ">7</button>
+
+  <!-- 8 -->
+  <button onclick="
+    Calculateexp('8');
+  
+  ">8</button>
+  
+
+  <!-- 9 -->
+  <button onclick="
+    Calculateexp('9');
+  
+  ">9</button>
+  <!-- * -->
+  <button class="operator" onclick="
+    Calculateexp('*');
+  
+  ">*</button>
+  </p>
+
+  <p>
+    <!-- 0 -->
+  <button onclick="
+    Calculateexp('0');
+ 
+  ">0</button>
+  
+  <!--/  -->
+  <button class="operator" onclick="
+    Calculateexp('/');
+  
+  ">/</button>
+
+  <!-- = -->
+  <button class="operator" onclick="
+  equalTo();
+
+">=</button>
+
+<!-- clear -->
+ <button class="operator" onclick="
+ clearCal();
+ ">C</button>
+ </p>
+  <script>
+
+    
+    let Calculator=localStorage.getItem('Calculator')||'';
+
+    document.querySelector('.js-result').value=Calculator;
+
+
+    // Make expression to calculate
+    function Calculateexp(value)
+    {
+      Calculator=Calculator+value;
+      console.log(Calculator);
+      document.querySelector('.js-result').value=Calculator;
+
+      localStorage.setItem('Calculator',Calculator);
+
+    }
+
+    // ANSWER OF THE CALCULATION
+    let ans='';
+
+    function equalTo(){
+      ans=eval(Calculator);
+  document.querySelector('.js-result').value=ans;
+  Calculator=ans.toString();
+  localStorage.setItem('Calculator',Calculator);
+  console.log(eval(Calculator));
+  // alert(`The result is ${eval(Calculator)}`);
+    }
+   
+    // CLEAR THE CALCULATOR 
+    function clearCal()
+    {
+      Calculator='';
+      document.querySelector('.js-result').value='';
+      localStorage.removeItem('Calculator');
+     
+    }
+  </script>
+</body>
+</html>

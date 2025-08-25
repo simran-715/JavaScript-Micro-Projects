@@ -1,0 +1,41 @@
+h1{
+    text-align: center;;
+}
+
+#cen{
+    text-align: center;
+}
+
+label{
+    font-weight: bold;
+}
+input{
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 5px;
+
+}
+button{
+    border: none;
+    background-color: hsl(212, 72%, 40%);
+    padding:10px 5px;
+    border-radius: 5px;
+    color:aliceblue
+}
+button:hover{
+    background-color: hsl(212, 72%, 55%);
+}
+
+button:active{
+background-color: hsl(212, 72%, 75%);
+}
+#diceresult{
+    text-align: center;
+    margin:10px;
+}
+
+#diceimage{
+    text-align: center;
+    margin:5px;
+    size: 200px;
+}

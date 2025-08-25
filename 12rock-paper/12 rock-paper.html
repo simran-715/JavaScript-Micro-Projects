@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock paper Scissors</title>
+   <link href="./12.rock-paper.css" rel="stylesheet">
+  </head>
+  <body>
+    <p class="title">Rock Paper Scissors</p>
+
+    <!-- Button 1 -->
+    <button
+      class="game rock"
+      onclick="
+  let comp=pickComputerMove();
+  giveResult('Rock',comp);
+  "
+    >
+      <img src="./images/rock-emoji.png" height="50px" />
+    </button>
+
+    <!-- Button 2 -->
+    <button
+      class="game paper"
+      onclick="
+  comp=pickComputerMove();
+ giveResult('Paper',comp);
+ 
+
+  "
+    >
+      <img src="./images/paper-emoji.png" height="50px" />
+    </button>
+
+    <!-- Button 3 -->
+    <button
+      class="game scissor"
+      onclick="
+  comp=pickComputerMove();
+  giveResult('Scissors',comp);
+  "
+    >
+      <img src="./images/scissors-emoji.png" height="50px" />
+    </button>
+
+    <p class="js-result"></p>
+    <p class="js-choice"></p>
+    <p class="js-score"></p>
+
+    <!-- button-4 -->
+    <button
+      onclick="
+ Score.win=0;
+ Score.lose=0;
+ Score.tie=0;
+ gameScore.innerHTML = `Wins: ${Score.win} , Losses: ${Score.lose}, Ties: ${Score.tie}`;
+
+ 
+ "
+    >
+      Reset Score
+    </button>
+
+    <button onclick="AutoPlay()">Auto Play</button>
+
+    <script src="./12.rock-paper.js"></script>
+  </body>
+</html>
